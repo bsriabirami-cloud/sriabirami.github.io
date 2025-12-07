@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Processing Sketches Collection</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #7a0283;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #ccff00;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+
+    /* LEFT MENU */
+    .menu {
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      background: #ccff00;
+      color: black;
+      border: none;
+      padding: 12px;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: white;
+    }
+
+    /* RIGHT PREVIEW */
+    .preview-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sketch-box {
+      width: 720px;
+      height: 420px;
+      background: black;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .hint {
+      position: absolute;
+      top: 30px;
+      right: 60px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 15px;
+      right: 25px;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hint">
+    Move your mouse to interact. Click to change.
+  </div>
+
+  <div class="container">
+
+    <!-- LEFT MENU -->
+    <div class="menu">
+      <div class="title">PROCESSING SKETCHES COLLECTION</div>
+
+      <button class="btn" onclick="loadSketch('sketch1.html')">Trails of Squares</button>
+      <button class="btn" onclick="loadSketch('sketch2.html')">Light up Square</button>
+      <button class="btn" onclick="loadSketch('sketch3.html')">Blurry Party Lights</button>
+      <button class="btn" onclick="loadSketch('sketch4.html')">Into the Golden Light</button>
+
+    </div>
+
+    <!-- RIGHT PREVIEW -->
+    <div class="preview-area">
+      <div class="sketch-box">
+        <iframe id="sketchFrame" src="sketch1.html"></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">© 2025 Your Name — All sketches built with p5.js</div>
+
+  <script>
+    function loadSketch(page) {
+      document.getElementById("sketchFrame").src = page;
+    }
+  </script>
+
+</body>
+</html>
